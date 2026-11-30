@@ -397,35 +397,35 @@ export const BUILDINGS = [
   },
   {
     id: 'h_dormitory_e04',
-    name: '东区4号公寓',
-    category: 'dormitory',
-    campusId: 'h',
-    coord: [120.208494,35.975039],
-    desc: '东区4号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅。'
-  },
-  {
-    id: 'h_dormitory_e05',
-    name: '东区5号公寓',
-    category: 'dormitory',
-    campusId: 'h',
-    coord: [120.209146,35.975478],
-    desc: '东区5号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅。'
-  },
-  {
-    id: 'h_dormitory_e06',
-    name: '东区6号公寓',
-    category: 'dormitory',
-    campusId: 'h',
-    coord: [120.209216,35.975976],
-    desc: '东区6号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅。'
-  },
-  {
-    id: 'h_dormitory_e07',
     name: '东区7号公寓',
     category: 'dormitory',
     campusId: 'h',
+    coord: [120.208494,35.975039],
+    desc: '东区7号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅。'
+  },
+  {
+    id: 'h_dormitory_e05',
+    name: '东区6号公寓',
+    category: 'dormitory',
+    campusId: 'h',
+    coord: [120.209146,35.975478],
+    desc: '东区6号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅。'
+  },
+  {
+    id: 'h_dormitory_e06',
+    name: '东区5号公寓',
+    category: 'dormitory',
+    campusId: 'h',
+    coord: [120.209216,35.975976],
+    desc: '东区5号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅。'
+  },
+  {
+    id: 'h_dormitory_e07',
+    name: '东区4号公寓',
+    category: 'dormitory',
+    campusId: 'h',
     coord: [120.209262,35.976536],
-    desc: '东区7号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅，楼下有东区学生服务中心。'
+    desc: '东区4号公寓（配电梯，东区学生公寓），靠近东操场与荷园餐厅，楼下有东区学生服务中心。'
   },
   {
     id: 'h_sports_01',
