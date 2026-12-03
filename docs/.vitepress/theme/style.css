@@ -698,7 +698,10 @@ mark.search-term-highlight.search-term-fade {
   }
 }
 
-/* 首页功能区正好 5 个板块时按 3 列排布，避免最后一行只剩一张卡片 */
-.VPFeatures .items:has(> .item:nth-child(5):last-child) .item.grid-4 {
-  width: calc(100% / 3);
+/* 首页功能区正好 5 个板块时按 3 列排布，避免最后一行只剩一张卡片。
+   只在宽屏生效，移动端保持 VitePress 默认的竖排一行一个卡片。 */
+@media (min-width: 48rem) {
+  .VPFeatures .items:has(> .item:nth-child(5):last-child) .item.grid-4 {
+    width: calc(100% / 3);
+  }
 }

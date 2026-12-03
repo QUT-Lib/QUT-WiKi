@@ -8,6 +8,8 @@ import TwikooComments from './components/TwikooComments.vue'
 import SiteStats from './components/SiteStats.vue'
 import PageViews from './components/PageViews.vue'
 import RagSearch from './components/RagSearch.vue'
+import PosterCards from './components/PosterCards.vue'
+import { POSTERS } from './components/poster-data.js'
 import { flashAnchor, resolveHashElement } from './line-anchors'
 
 const { frontmatter } = useData()
@@ -16,6 +18,10 @@ const router = useRouter()
 const twikooEnvId = import.meta.env.VITE_TWIKOO_ENV_ID
 
 const sidebarDrawerEnabled = computed(() => frontmatter.value.sidebarDrawer === true)
+// 海报数据不为空时，首页优先展示海报卡片（排在功能区跳转卡片之前）
+const hasPosters = computed(() => POSTERS.some(
+  (item) => item && (item.desktop || item.mobile || item.image)
+))
 const commentsEnabled = computed(() =>
   Boolean(twikooEnvId) &&
   frontmatter.value.comments !== false &&
@@ -47,10 +53,14 @@ function resetTransform() {
   ty.value = 0
 }
 
+function viewerContainer(element) {
+  return element.closest('.main') || element.closest('.vp-doc') || element.closest('.qut-home-posters')
+}
+
 function open(element) {
-  const inMain = element.closest('.main') || element.closest('.vp-doc') || document
+  const inMain = viewerContainer(element) || document
   const nodes = Array.from(inMain.querySelectorAll('img')).filter(
-    (img) => img.closest('.main') || img.closest('.vp-doc')
+    (img) => viewerContainer(img)
   )
   sources.value = nodes
   const at = nodes.indexOf(element)
@@ -143,7 +153,7 @@ function onKeydown(e) {
 
 function onDocumentClick(e) {
   const target = e.target
-  if (target instanceof HTMLImageElement && (target.closest('.main') || target.closest('.vp-doc'))) {
+  if (target instanceof HTMLImageElement && viewerContainer(target)) {
     open(target)
   }
 }
@@ -395,6 +405,11 @@ onUnmounted(() => {
     :key="route.path"
   >
     <DefaultTheme.Layout>
+      <template #home-features-before>
+        <div v-if="hasPosters" class="qut-home-posters">
+          <PosterCards :items="POSTERS" />
+        </div>
+      </template>
       <template #doc-footer-before>
         <Contributors />
       </template>
@@ -450,6 +465,26 @@ onUnmounted(() => {
 </template>
 
 <style>
+/* 首页海报卡片：与 VitePress 首页内容容器对齐 */
+.qut-home-posters {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .qut-home-posters {
+    padding: 0 3rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .qut-home-posters {
+    padding: 0 4rem;
+  }
+}
+
 .img-viewer-bg {
   position: fixed;
   inset: 0;
