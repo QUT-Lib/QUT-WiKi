@@ -78,6 +78,17 @@ function layout() {
     return { card, media, ratio }
   })
 
+  // 只有一张海报时直接铺满整行，宽度与下方卡片区域对齐。
+  if (cards.length === 1) {
+    const entry = cards[0]
+    // Leave one pixel for browser subpixel rounding so the card never wraps.
+    const availableWidth = width - 1
+    entry.card.style.flex = '0 0 100%'
+    entry.card.style.maxWidth = '100%'
+    if (entry.media) entry.media.style.height = `${availableWidth / entry.ratio}px`
+    return
+  }
+
   const rows = []
   let row = []
   let ratioSum = 0
