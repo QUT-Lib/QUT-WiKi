@@ -19,21 +19,21 @@
  */
 
 export const POSTERS = [
-  {
-    desktop: '',
-    mobile: '',
-    title: '',
-    description: '',
-    author: '',
-    date: '',
-    href: '',
-  },
-  {
-    mobile: '',
-    title: '',
-    description: '',
-    author: '',
-    date: '',
-    href: '',
-  },
-]
+    {
+        desktop: "https://pic1.imgdb.cn/i/03584Bef1OCbErukY8GX3N.webp",
+        mobile: "https://pic1.imgdb.cn/i/03584KOZ08ugoGc5M3C61m.webp",
+        title: "青海油S2",
+        description: "青岛高校狼人杀跨校联谊赛",
+        author: "青岛理工大学棋牌社",
+        date: "2026.12.19 总决赛",
+        href: "",
+    },
+    {
+        mobile: "",
+        title: "",
+        description: "",
+        author: "",
+        date: "",
+        href: "",
+    },
+];
