@@ -491,6 +491,197 @@ export const FOODS = [
     tags: ['自选菜', '米饭可续', '免费汤'],
     recommend: '甜红薯、当季特色菜',
     desc: '今天吃慧园三楼自选菜，这家 lz 十分推荐，每次上三楼之后门口会有个牌子讲这周的特色菜。口味：有时候会有些好吃的菜，比如这个甜红薯基本上 lz 每次都拿几个当饭后甜点，大部分菜中规中矩。价格：12 一斤，一般人应该吃不到 12，lz 基本上 9 到 11 解决。总结：怀疑这家来了个策划，这么一改感觉比以前强了，米饭可续，还有免费的汤。（评论区反馈：现在免费汤可能没了，加米收费情况也可能有变化。）'
+  },
+
+  /* ===== 2026-12 新增：美食探店合集 =====
+   * 原图经 PicGo 上传至路过图床（pic1.imgdb.cn）；coord 为高德 GCJ02 坐标（[经度, 纬度]），取自高德坐标拾取器。
+   * 校内条目位于黄岛校区食堂 / 橙堡窗口，按本页设计（地图仅汇总校外探店点位）不参与美食地图，故不带 coord。 */
+
+  {
+    id: 'tianfuguo-malaxiangguo',
+    name: '天府国麻辣香锅',
+    cover: 'https://pic1.imgdb.cn/i/035B4mgay8CVKjwu66B0M0.webp',
+    category: 'outside',
+    campus: 's',
+    location: '市北区龙城路31号卓越大融城（卓越里·INTOWN店）',
+    tags: ['麻辣香锅', '自选', '连锁'],
+    recommend: '麻辣香锅自选',
+    desc: '很好吃，但是性价比一般。',
+    coord: [120.379073, 36.090231]
+  },
+  {
+    id: 'liuwenxiang-malatang',
+    name: '刘文祥麻辣烫',
+    cover: 'https://pic1.imgdb.cn/i/035B4wZRY00KswKlJNDSbU.webp',
+    category: 'outside',
+    campus: 's',
+    location: '市北区人民路96号（四方店，小村庄地铁站A口步行360米）',
+    tags: ['麻辣烫', '连锁', '可加醋'],
+    recommend: '中辣，不要醋',
+    desc: '上学期吃了无数次，直接吃腻了。中辣不要醋，完全绝味。',
+    coord: [120.360942, 36.102409]
+  },
+  {
+    id: 'chuwei-yijia-heiyabao',
+    name: '楚味亿家黑鸭煲',
+    cover: 'https://pic1.imgdb.cn/i/035B4wlaaFnUx1zxSI3g7W.webp',
+    category: 'outside',
+    campus: 's',
+    location: '市北区延吉路128号卓越大厦（青岛店）',
+    tags: ['黑鸭煲', '辣', '外卖'],
+    recommend: '黑鸭煲',
+    desc: '辣得很给力，分量挺大的，也是回购了无数次，但是感觉现在量没以前多了。',
+    coord: [120.381375, 36.087625]
+  },
+  {
+    id: 'feiyima-luosifen',
+    name: '肥姨妈螺蛳粉',
+    cover: 'https://pic1.imgdb.cn/i/035B4wyLdLYTrlqRqtuYKc.webp',
+    category: 'outside',
+    campus: 's',
+    location: '市北区人民路108号（小村庄地铁站店）',
+    tags: ['螺蛳粉', '可续粉', '炸蛋'],
+    recommend: '螺蛳粉加炸蛋、续粉',
+    desc: '不多说，续粉爽得不行。',
+    coord: [120.360825, 36.103575]
+  },
+  {
+    id: 'lifuji-jijia-banmian',
+    name: '李福记鸡架拌面',
+    cover: 'https://pic1.imgdb.cn/i/035B4yk3zGyJvxilqHtYol.webp',
+    category: 'outside',
+    campus: 's',
+    location: '李沧区向阳二支路29-6号（李福记熏拌鸡架·国贸店）',
+    tags: ['鸡架拌面', '辣', '堂食'],
+    recommend: '辣味鸡架拌面',
+    desc: '堂食比外卖好吃多了。我不喜欢甜口，每次都吃辣的，很好吃。',
+    coord: [120.423274, 36.156222]
+  },
+  {
+    id: 'hedongshibuhou-laziji',
+    name: '河东狮不吼辣子鸡手擀面',
+    cover: 'https://pic1.imgdb.cn/i/035B50cZwoYl3m0uAp0hnX.webp',
+    category: 'outside',
+    campus: 's',
+    location: '市北区辽源路新业广场三楼（新业广场店）',
+    tags: ['辣子鸡', '手擀面', '可续面'],
+    recommend: '辣子鸡手擀面、续面',
+    desc: '很香很好吃，性价比高，可以免费续面，直接吃爽。',
+    coord: [120.38933, 36.096872]
+  },
+  {
+    id: 'lihua-hanshi',
+    name: '梨花韩食',
+    cover: 'https://pic1.imgdb.cn/i/035B50uVttv27N9FCbzlFC.webp',
+    category: 'outside',
+    campus: 'h',
+    location: '黄岛区珠江路29号（尚嘉中心店，安子地铁站D口步行300米）',
+    tags: ['韩餐', '土豆饼', '部队锅'],
+    recommend: '土豆饼',
+    desc: '土豆饼很好吃，锅一般，但是分量很大，性价比高。',
+    coord: [120.233282, 35.968331]
+  },
+  {
+    id: 'bendouguan-jiangxi',
+    name: '笨豆馆·江西乡里菜',
+    cover: 'https://pic1.imgdb.cn/i/035B52GYnZLYLZkLEp6jvh.webp',
+    category: 'outside',
+    campus: 's',
+    location: '市北区延吉路118号CBD万达广场三楼（CBD万达店）',
+    tags: ['江西菜', '辣', '性价比'],
+    recommend: '江西小炒、辣子鸡',
+    desc: '有辣味！很好吃！分量不小，性价比高。',
+    coord: [120.379225, 36.088325]
+  },
+  {
+    id: 'laoqu-guobaorou',
+    name: '老曲锅包肉（濠洼）',
+    cover: 'https://pic1.imgdb.cn/i/035B52pRyty7F8ClQRJ6l7.webp',
+    category: 'night',
+    campus: 'h',
+    location: '黄岛区长江路街道九华山路19号（濠洼夜市）',
+    tags: ['锅包肉', '夜市', '东北菜'],
+    recommend: '锅包肉',
+    desc: '成功折服了我这个不吃甜口的人，唯一认可的一家锅包肉。',
+    coord: [120.187635, 35.966935]
+  },
+  {
+    id: 'baoxi-huoguoji',
+    name: '爆喜火锅鸡',
+    cover: 'https://pic1.imgdb.cn/i/035B55SLza3JqMOoVC8yId.webp',
+    category: 'outside',
+    campus: 's',
+    location: '市北区丰盛路43号内1户-1（台东三路店，台东地铁站F口步行450米）',
+    tags: ['火锅鸡', '量大', '平价'],
+    recommend: '火锅鸡加泡面',
+    desc: '好吃，量大，有一点点咸，性价比高！',
+    coord: [120.358313, 36.0809]
+  },
+  {
+    id: 'xinjiang-chaomifen-chengbao',
+    name: '新疆炒米粉（橙堡）',
+    cover: 'https://pic1.imgdb.cn/i/035B4x4u7gfgHVQiCG1fsC.webp',
+    category: 'inside',
+    campus: 'h',
+    location: '西操下橙堡',
+    tags: ['新疆炒米粉', '辣', '校内'],
+    recommend: '新疆炒米粉',
+    desc: '辣得很到位，吃得很爽。'
+  },
+  {
+    id: 'suantang-mianye',
+    name: '酸汤面叶',
+    cover: 'https://pic1.imgdb.cn/i/035B50LHNDuZq90xBbwXJj.webp',
+    category: 'canteen',
+    campus: 'h',
+    location: '校内食堂窗口',
+    tags: ['酸汤面叶', '清淡', '汤面'],
+    recommend: '酸汤面叶',
+    desc: '为数不多的我爱吃的清淡口味，没胃口的时候适合吃这个。'
+  },
+  {
+    id: 'xiangyuan-2-malaxiangguo',
+    name: '麻辣香锅（祥园二楼）',
+    cover: 'https://pic1.imgdb.cn/i/035B50ifC68a6q57MmlVE1.webp',
+    category: 'canteen',
+    campus: 'h',
+    location: '祥园二楼',
+    tags: ['麻辣香锅', '自选', '食堂'],
+    recommend: '麻辣香锅',
+    desc: '很好吃很香，就是有点咸，不知道吃什么就吃这个。'
+  },
+  {
+    id: 'huiyuan-2-ganguoji',
+    name: '干锅鸡（慧园二楼）',
+    cover: 'https://pic1.imgdb.cn/i/035B51i1YA0gQeYEryLqvf.webp',
+    category: 'canteen',
+    campus: 'h',
+    location: '慧园二楼',
+    tags: ['干锅鸡', '米饭', '食堂'],
+    recommend: '干锅鸡配干豆腐丝',
+    desc: '最近完全沉迷其中，一直在吃，特香特饱肚子，就是有点干。'
+  },
+  {
+    id: 'xiangyuan-1-kaolengmian',
+    name: '烤冷面（祥园一楼）',
+    cover: 'https://pic1.imgdb.cn/i/035B51o9Kly8uP2uot36Wr.webp',
+    category: 'canteen',
+    campus: 'h',
+    location: '祥园一楼',
+    tags: ['烤冷面', '辣', '小吃'],
+    recommend: '加辣烤冷面',
+    desc: '真心好吃，很有辣味，依旧是唯一认可的一家。'
+  },
+  {
+    id: 'cuipiji-banfan-chengbao',
+    name: '脆皮鸡拌饭（橙堡）',
+    cover: 'https://pic1.imgdb.cn/i/035B528RhweySk6CLi64UW.webp',
+    category: 'inside',
+    campus: 'h',
+    location: '西操下橙堡',
+    tags: ['脆皮鸡', '拌饭', '校内'],
+    recommend: '脆皮鸡拌饭',
+    desc: '同样完全沉迷其中，一直在吃。不如干锅鸡，但是也还不错。'
   }
 ]
 
