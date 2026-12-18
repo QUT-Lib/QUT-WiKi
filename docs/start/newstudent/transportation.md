@@ -11,7 +11,6 @@ contributors:
 
 > 本篇将介绍学校内外的交通方式，帮助你更好地在校园内和校外出行。
 
-
 ## 黄岛校区
 
 ### 校内交通
@@ -46,8 +45,6 @@ contributors:
 
 ## 市北校区
 
-
-
 ## 临沂校区
 
 ### 校内交通
@@ -67,7 +64,7 @@ contributors:
 ## 中国铁路学生票规定
 
 > 来源：[《铁路旅客运输规程》](https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/transportationRules.html)（2026年6月1日起施行）第十六条
-> 
+>
 > 新生入学后，学校会统计个人信息并上传学籍到学信网，同学们可前往**12306 APP**校验学生资格
 
 ### 适用对象
@@ -122,4 +119,3 @@ contributors:
 ![青岛地铁线路全览](https://pic1.imgdb.cn/i/033wFDW71sEwmHwsm46xqk.webp)
 
 ![交通联合城市列表](https://pic1.imgdb.cn/i/033wFb8Wsf1CzfOpwAxV2u.webp)
-

@@ -32,9 +32,11 @@ top: 1
 - 推荐编辑器：[VS Code](https://code.visualstudio.com/)
 
 ::: tip 国内加速
+
 ```bash
 npm config set registry https://registry.npmmirror.com
 ```
+
 :::
 
 ---
@@ -123,7 +125,7 @@ npm run dev
 
 ### 四、编写文档
 
-###### 文件位置
+#### 文件位置
 
 `docs/start/` 下按目录分类存放：
 
@@ -138,7 +140,7 @@ npm run dev
 | `campus-life/competition/` | 竞赛--战队 |
 | `about/` | 关于本站 |
 
-###### 命名与格式
+#### 命名与格式
 
 - 小写英文 + 短横线：`canteen-guide.md`
 - 必含一个 `# 标题`，或写 `title: 标题` 在 frontmatter 中
@@ -150,7 +152,7 @@ npm run dev
 
 ### 五、提交 PR
 
-###### 1. 确认 GitHub 身份
+#### 1. 确认 GitHub 身份
 
 提交前请先确认本地 Git 的用户名和邮箱与 GitHub 账号匹配，否则贡献记录可能显示为空头像或无法关联到你的 GitHub 账号。
 
@@ -172,7 +174,7 @@ git config user.email "YOUR_ID+YOUR_GITHUB_USERNAME@users.noreply.github.com"
 git commit --amend --reset-author
 ```
 
-###### 2. 在自己的 `contribute` 分支提交
+#### 2. 在自己的 `contribute` 分支提交
 
 如果你已经按前文创建过 `contribute` 分支，后续贡献时执行：
 
@@ -251,13 +253,13 @@ git push origin contribute
 
 仓库已配置 CI 自动校验，会在你发起 PR 后检查**目标分支**与**提交信息规范**，不符合会在 PR 上标红，并在检查摘要中逐条列出原因。以下清单供你自查；通过 CI 后仍需维护者人工审阅内容质量。
 
-###### 目标分支
+#### 目标分支
 
 - [ ] 本 PR 的 base 分支是源仓库 `QUT-Lib/QUT-WiKi` 的 `contribute` 分支
 - [ ] 本 PR 来自你 Fork 仓库的 `contribute` 分支，且已同步最新的 `upstream/contribute`
 - [ ] 本地已执行 `git fetch upstream contribute && git merge upstream/contribute`（或 `git pull --rebase upstream contribute`）
 
-###### 提交信息规范
+#### 提交信息规范
 
 本仓库提交信息统一使用「中文前缀: 详细说明」格式：
 
@@ -276,7 +278,7 @@ docs: 补充参与编写说明
 - [ ] 说明用中文且能准确描述改动，未使用 `update`、`fix`、`修改` 等无前缀或过于笼统的信息
 - [ ] 未改写他人已有提交历史（如需变基，已使用 `git push --force-with-lease`）
 
-###### 内容自检
+#### 内容自检
 
 - [ ] 已运行 `npm run dev` 或 `./build.ps1` 本地预览，页面显示正常
 - [ ] 一 PR 一事，未混入无关修改
@@ -320,4 +322,3 @@ docs: 补充参与编写说明
 ![在线编辑4](https://pic1.imgdb.cn/i/034aPSkOwytFF0lApiliap.webp)
 
 </Gallery>
-

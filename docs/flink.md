@@ -7,7 +7,6 @@ pageClass: flink-page
 
 <h1 align="center">友情链接</h1>
 
-
 <h2 align="center">QUT相关</h2>
 
 <flink>
@@ -88,7 +87,6 @@ pageClass: flink-page
 - 申请友链前，应先在贵站添加本站链接
 
 有申请友链意向者，可以携带以下示例参数发送到邮箱[lucasandrew0120@outlook.com](mailto:lucasandrew0120@outlook.com)或提交在[项目Issues](https://github.com/QUT-Lib/QUT-WiKi/issues)中，管理员会在收到申请后尽快处理。
-
 
 ```YAML
 - name: 站点名称  

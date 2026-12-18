@@ -6,7 +6,6 @@ top: 11
 
 >青岛理工大学的教育邮箱后缀为**stu.qut.edu.cn**，edu邮箱可以用于申请一些学生专属的服务和资源
 
-
 ## 申请步骤
 
 - 登录[青岛理工大学融合式信息门户](https://portal.qut.edu.cn/?check_logged_in=1)
@@ -37,16 +36,13 @@ top: 11
 | SMTP | smtphz.qiye.163.com | 开启  | 994 |
 | POP  | pophz.qiye.163.com  | 开启  | 995 |
 
-
 <Gallery>
 
 ![163企业邮箱](https://pic1.imgdb.cn/i/0342GSBo4Kj0zwd3YFWOGX.webp)
 ![设置页](https://pic1.imgdb.cn/i/0342GarHe8RWsiWPvnAo35.webp)
 ![第三方邮箱配置](https://pic1.imgdb.cn/i/0342GZRHyW1j4WQTf53beo.webp)
 
-
 </Gallery>
-
 
 ## Edu邮箱使用注意事项
 
