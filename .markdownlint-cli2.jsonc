@@ -1,0 +1,15 @@
+{
+  "configFile": ".markdownlint.json",
+  "ignores": [
+    "node_modules/**",
+    "vendor/**",
+    "code/**",
+    ".github/**",
+    "docs/.vitepress/dist/**",
+    "docs/.vitepress/cache/**",
+    "docs/resources/**",
+    "docs/public/**",
+    "docs/.http_cache/**",
+    "docs/.playwright-mcp/**"
+  ]
+}

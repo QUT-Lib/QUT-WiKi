@@ -11,6 +11,12 @@ trap {
 
 Push-Location $PSScriptRoot
 try {
+    Write-Host '格式化 Markdown 文档...'
+    & npm.cmd run format:md
+    if ($LASTEXITCODE -ne 0) {
+        throw "Markdown 格式化失败，npm 退出代码：$LASTEXITCODE"
+    }
+
     & npm.cmd run build
     if ($LASTEXITCODE -ne 0) {
         throw "站点构建失败，npm 退出代码：$LASTEXITCODE"

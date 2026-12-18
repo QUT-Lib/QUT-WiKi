@@ -14,9 +14,12 @@
     "gen-contributors": "node docs/.vitepress/scripts/gen-contributors.mjs",
     "images:download": "node docs/scripts/images.mjs download",
     "images:rewrite": "node docs/scripts/images.mjs rewrite",
-    "images:check": "node docs/scripts/images.mjs check"
+    "images:check": "node docs/scripts/images.mjs check",
+    "lint:md": "markdownlint-cli2 \"docs/**/*.md\"",
+    "format:md": "markdownlint-cli2 \"docs/**/*.md\" --fix"
   },
   "devDependencies": {
+    "markdownlint-cli2": "^0.25.0",
     "vitepress": "^2.0.0-alpha.20",
     "vue": "^3.5.44"
   },
