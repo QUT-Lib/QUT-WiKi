@@ -1,5 +1,6 @@
 ---
 title: 友情链接
+description: 青岛理工大学相关站点与兄弟高校 Wiki 友情链接合集，收录学校官网、教务系统、校园生活指南、社团组织与高校 Wiki 导航等实用网站。
 sidebar: false
 outline: false
 pageClass: flink-page

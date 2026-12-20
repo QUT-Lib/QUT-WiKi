@@ -307,12 +307,188 @@ function tokenizeSearchText(text: string) {
   return tokens
 }
 
+// ---- SEO 元数据 ----
+const SITE_URL = 'https://wiki.quters.top'
+const SITE_NAME = 'QUTWiKi'
+const SITE_TITLE_TEMPLATE = ':title｜青岛理工大学 Wiki - QUTWiKi'
+const SITE_DESCRIPTION = '青岛理工大学 Wiki（QUTWiKi）由在校学生共建，涵盖新生入学指南、校园生活、教务学习、校园系统、社团组织、竞赛战队及保研考研就业留学经验，是青岛理工大学学生的校园知识库与生活指南。'
+const SITE_ICON = 'https://pic1.imgdb.cn/i/0349E4NqLje1oLHNowvJ4R.png'
+const DESCRIPTION_SUFFIX = ' — 青岛理工大学 Wiki（QUTWiKi）'
+
+function pagePathFromRelative(relativePath: string): string {
+  const normalized = relativePath.replace(/\\/g, '/')
+  const path = normalized
+    .replace(/(^|\/)index\.md$/, '')
+    .replace(/\.md$/, '')
+  return path ? `/${path}` : '/'
+}
+
+function extractPlainExcerpt(raw: string, title: string): string {
+  let text = raw.replace(/^---\s*\n[\s\S]*?\n---\s*(?:\n|$)/, '')
+  text = text.replace(/```[\s\S]*?```/g, '\n').replace(/~~~[\s\S]*?~~~/g, '\n')
+  text = text.replace(/<!--[\s\S]*?-->/g, '\n')
+  text = text.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '\n')
+
+  const paragraphs: string[] = []
+  let buffer: string[] = []
+  const flush = () => {
+    const paragraph = buffer.join(' ').replace(/\s+/g, ' ').trim()
+    if (paragraph) paragraphs.push(paragraph)
+    buffer = []
+  }
+
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed) { flush(); continue }
+    if (/^(?:import|export)\s/.test(trimmed)) continue
+    if (/^#{1,6}\s/.test(trimmed)) { flush(); continue }
+    if (/^\|/.test(trimmed)) { flush(); continue }
+    if (/^([-*_])\1{2,}$/.test(trimmed)) { flush(); continue }
+    if (/^<[\w-]+(?:\s[^>]*)?\/?>$/.test(trimmed)) { flush(); continue }
+
+    let s = trimmed.replace(/^>\s?/, '')
+    s = s.replace(/^([-*+]|\d+\.)\s+/, '')
+    s = s.replace(/<[^>]+>/g, ' ')
+    s = s.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    s = s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    s = s.replace(/`{1,3}([^`]*)`{1,3}/g, '$1')
+    s = s.replace(/(\*\*|__)(.*?)\1/g, '$2')
+    s = s.replace(/(\*|_)(.*?)\1/g, '$2')
+    s = s.replace(/~~(.*?)~~/g, '$1')
+    s = s.replace(/&[a-z]+;/gi, ' ')
+    s = s.replace(/\s+/g, ' ').trim()
+    if (!s || s === title) continue
+    buffer.push(s)
+  }
+  flush()
+
+  const usable = paragraphs.filter(p => p.replace(/[\s\p{P}]/gu, '').length >= 8)
+  let excerpt = ''
+  for (const paragraph of usable) {
+    if (excerpt && excerpt.length + paragraph.length > 120) break
+    excerpt += (excerpt ? ' ' : '') + paragraph
+    if (excerpt.length >= 60) break
+  }
+  return excerpt
+}
+
+function getSectionContext(relativePath: string): string {
+  const path = relativePath.replace(/\\/g, '/')
+  if (path === 'index.md') return ''
+  if (path === 'map.md') return '青岛理工大学校园地图，快速查询市北校区、黄岛校区与临沂校区的教学楼、宿舍、食堂、图书馆与体育场位置。'
+  if (path === 'flink.md') return '青岛理工大学官网、教务系统、校园生活指南与兄弟高校 Wiki 导航合集。'
+  if (path.startsWith('start/newstudent/')) return '青岛理工大学新生入学指南，包含入学报到准备清单、军训班助、校园一卡通、校园网办理、宿舍住宿、防骗防诈与交通出行等实用攻略。'
+  if (path.startsWith('start/campus-life/study/')) return '青岛理工大学学习学业攻略，涵盖教务系统、转专业、综测、课程表校历、图书馆预约、学历提升与毕业流程。'
+  if (path.startsWith('start/campus-life/systems/')) return '青岛理工大学校园系统使用指南，涵盖教育邮箱申请、智慧学工、缴费系统、水电费充值与常用软件。'
+  if (path.startsWith('start/campus-life/daily-life/')) return '青岛理工大学校园生活指南，涵盖宿舍生活、食堂美食推荐、校园周边、医疗保险与故障报修。'
+  if (path.startsWith('start/campus-life/qut-organization/')) return '青岛理工大学学生组织与社团介绍，涵盖学生社团、兴趣群、实验室、研究生会与校级团学组织。'
+  if (path.startsWith('start/campus-life/competition/')) return '青岛理工大学竞赛战队介绍，涵盖青云方程式赛车队、沧溟机器人战队等学生科创团队。'
+  if (path.startsWith('start/feiyue/')) return '青岛理工大学飞跃手册，分享保研、考研、考公、计算机人工智能、就业与留学经验。'
+  if (path.startsWith('start/about/')) return '青岛理工大学 Wiki（QUTWiKi）站点说明，包含站点功能、参与编写指南、贡献者名单、更新日志与开发计划。'
+  if (path.startsWith('start/preface/')) return '青岛理工大学 Wiki（QUTWiKi）项目介绍与使用指南。'
+  return ''
+}
+
+function buildPageDescription(pageData: { relativePath: string, title?: string, description?: string, frontmatter?: Record<string, any> }): string {
+  const title = pageData.title || SITE_NAME
+  const fm = pageData.frontmatter || {}
+  const fmDescription = typeof fm.description === 'string' ? fm.description.trim() : ''
+  const sectionContext = getSectionContext(pageData.relativePath)
+
+  if (fmDescription) {
+    let out = fmDescription
+    if (out.length < 110 && sectionContext && !out.includes(sectionContext)) out += ` ${sectionContext}`
+    if (!out.includes('QUTWiKi')) out += DESCRIPTION_SUFFIX
+    return out.slice(0, 160)
+  }
+
+  let excerpt = ''
+  try {
+    const file = resolve(docsRoot, pageData.relativePath)
+    excerpt = extractPlainExcerpt(readFileSync(file, 'utf-8'), title)
+  } catch {}
+
+  if (!excerpt) excerpt = sectionContext
+  const prefix = `${title}：`
+  // 内容较少时补一段栏目标签，保证摘要长度落在 120~160 字符的建议区间
+  const needsContext = Boolean(sectionContext) && (prefix.length + excerpt.length + DESCRIPTION_SUFFIX.length) < 120
+  const tail = needsContext ? ` ${sectionContext}` : ''
+  const maxExcerpt = Math.max(40, 160 - prefix.length - tail.length - DESCRIPTION_SUFFIX.length)
+  if (excerpt.length > maxExcerpt) {
+    let cut = excerpt.slice(0, maxExcerpt)
+    const lastPunct = Math.max(
+      cut.lastIndexOf('。'), cut.lastIndexOf('！'), cut.lastIndexOf('？'),
+      cut.lastIndexOf('；'), cut.lastIndexOf('，')
+    )
+    if (lastPunct >= Math.floor(maxExcerpt * 0.6)) cut = cut.slice(0, lastPunct + 1)
+    else cut = `${cut.replace(/[，、,.;；\s]+$/, '')}…`
+    excerpt = cut
+  }
+
+  if (!excerpt) return `${title}${DESCRIPTION_SUFFIX}`
+  return `${prefix}${excerpt}${tail}${DESCRIPTION_SUFFIX}`.slice(0, 160)
+}
+
+function buildStructuredData(pageData: {
+  relativePath: string
+  title?: string
+  lastUpdated?: number | Date
+  frontmatter?: Record<string, any>
+}, canonical: string, description: string) {
+  const organization = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    alternateName: ['青岛理工大学 Wiki', '青理 Wiki', '青理Wiki'],
+    url: `${SITE_URL}/`,
+    logo: { '@type': 'ImageObject', url: SITE_ICON },
+    sameAs: ['https://github.com/QUT-Lib/QUT-WiKi'],
+  }
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    alternateName: ['青岛理工大学 Wiki', '青理 Wiki', '青岛理工大学知识库'],
+    url: `${SITE_URL}/`,
+    inLanguage: 'zh-CN',
+    description: SITE_DESCRIPTION,
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  }
+  const graph: unknown[] = [website, organization]
+
+  const layout = pageData.frontmatter?.layout
+  const isDocPage = pageData.relativePath !== 'index.md' && layout !== 'home' && layout !== 'page'
+  if (isDocPage) {
+    const article: Record<string, unknown> = {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline: pageData.title || SITE_NAME,
+      description,
+      url: canonical,
+      mainEntityOfPage: canonical,
+      inLanguage: 'zh-CN',
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+    }
+    const ts = pageData.lastUpdated instanceof Date ? pageData.lastUpdated.getTime() : Number(pageData.lastUpdated)
+    if (Number.isFinite(ts) && ts > 0) article.dateModified = new Date(ts).toISOString()
+    graph.push(article)
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  }
+}
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'QUTWiKi',
-  description: '青岛理工大学 WiKi 知识库',
+  titleTemplate: SITE_TITLE_TEMPLATE,
+  description: SITE_DESCRIPTION,
   sitemap: {
-    hostname: 'https://wiki.quters.top',
+    hostname: SITE_URL,
   },
   lastUpdated: true,
   cleanUrls: true,
@@ -335,18 +511,50 @@ export default defineConfig({
     },
   },
   transformPageData(pageData) {
+    const data: Record<string, any> = {}
+    const description = buildPageDescription(pageData as any)
+    if (description) data.description = description
+
     const history = gitHistoryData[pageData.relativePath]
-    if (!Array.isArray(history) || history.length === 0) return
-
-    const headers = pageData.headers || []
-    if (headers.some(header => header.slug === 'git-history-title')) return
-
-    return {
-      headers: [
-        ...headers,
-        { level: 2, title: '页面历史', slug: 'git-history-title' },
-      ],
+    if (Array.isArray(history) && history.length > 0) {
+      const headers = pageData.headers || []
+      if (!headers.some(header => header.slug === 'git-history-title')) {
+        data.headers = [
+          ...headers,
+          { level: 2, title: '页面历史', slug: 'git-history-title' },
+        ]
+      }
     }
+
+    return Object.keys(data).length > 0 ? data : undefined
+  },
+  transformHead({ pageData, title, description, page }) {
+    if (page === '404.html' || pageData.relativePath === '404.md') {
+      return [['meta', { name: 'robots', content: 'noindex,follow' }]]
+    }
+
+    const canonical = `${SITE_URL}${pagePathFromRelative(pageData.relativePath)}`
+    const pageTitle = title || pageData.title || SITE_NAME
+    const pageDescription = description || buildPageDescription(pageData as any)
+    const structuredData = buildStructuredData(pageData as any, canonical, pageDescription)
+
+    const head: any[] = [
+      ['link', { rel: 'canonical', href: canonical }],
+      ['meta', { name: 'robots', content: 'index,follow,max-image-preview:large,max-snippet:-1' }],
+      ['meta', { property: 'og:site_name', content: SITE_NAME }],
+      ['meta', { property: 'og:locale', content: 'zh_CN' }],
+      ['meta', { property: 'og:type', content: pageData.frontmatter?.layout === 'home' ? 'website' : 'article' }],
+      ['meta', { property: 'og:title', content: pageTitle }],
+      ['meta', { property: 'og:description', content: pageDescription }],
+      ['meta', { property: 'og:url', content: canonical }],
+      ['meta', { property: 'og:image', content: SITE_ICON }],
+      ['meta', { name: 'twitter:card', content: 'summary' }],
+      ['meta', { name: 'twitter:title', content: pageTitle }],
+      ['meta', { name: 'twitter:description', content: pageDescription }],
+      ['meta', { name: 'twitter:image', content: SITE_ICON }],
+      ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData).replace(/</g, '\\u003c')],
+    ]
+    return head
   },
   markdown: {
     config: (md) => {
@@ -371,19 +579,18 @@ export default defineConfig({
           const closeIdx = tokens.findIndex((t, j) => j > i && t.type === 'heading_close' && t.tag === 'h1')
           if (closeIdx === -1) break
 
-          let insertAt = closeIdx
+          // 字数/阅读时长与浏览量放到 h1 之外的 .page-meta，
+          // 避免这些非标题文本被搜索引擎当作 H1 内容。
+          const parts: string[] = []
           if (enabled && count > 0) {
             const minutes = count < 150 ? '不到1分钟' : `约${Math.ceil(count / 350)}分钟`
-            const span = new state.Token('html_inline', '', 0)
-            span.content = `<span class="word-count">${count}字 / ${minutes}</span>`
-            tokens.splice(insertAt, 0, span)
-            insertAt++
+            parts.push(`<span class="word-count">${count}字 / ${minutes}</span>`)
           }
-
           // 本页浏览量的占位，客户端由 PageViews 组件填充
-          const views = new state.Token('html_inline', '', 0)
-          views.content = '<span class="page-views" id="qutwiki-page-views"></span>'
-          tokens.splice(insertAt, 0, views)
+          parts.push('<span class="page-views" id="qutwiki-page-views"></span>')
+          const meta = new state.Token('html_block', '', 0)
+          meta.content = `<div class="page-meta">${parts.join('')}</div>`
+          tokens.splice(closeIdx + 1, 0, meta)
           break
         }
       })
@@ -429,8 +636,8 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/QUT-Lib/QUT-WiKi' }
     ],
     footer: {
-      message: `基于 VitePress 构建  ·  全站共计 <span style="color:rgb(1,93,149)">${totalK}K</span> 字<span id="qutwiki-site-stats"></span>`,
-      copyright: 'Copyright © 2026 <a href="https://github.com/QUT-Lib/QUT-WiKi" style="color:inherit;">QUTWiKi</a><br>本站内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" style="color:inherit;">CC BY-NC-SA 4.0</a> 声明'
+      message: `基于 VitePress 构建  ·  全站共计 <span class="site-stats-num">${totalK}K</span> 字<span id="qutwiki-site-stats"></span>`,
+      copyright: 'Copyright © 2026 <a class="footer-link" href="https://github.com/QUT-Lib/QUT-WiKi">QUTWiKi</a><br>本站内容采用 <a class="footer-link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 声明'
     },
     outline: { level: [2, 3], label: '本页导航' },
     sidebarMenuLabel: '本站目录',
@@ -472,7 +679,9 @@ export default defineConfig({
           const html = md.render(src, env)
           if ((env as any).frontmatter?.search === false) return ''
           return html
+            .replace(/<div class="page-meta">[\s\S]*?<\/div>/g, '')
             .replace(/<span class="word-count">.*?<\/span>/g, '')
+            .replace(/<span class="page-views"[^>]*>[\s\S]*?<\/span>/g, '')
             .replace(/<(strong|b|em|i|code)(\s[^>]*)?>/g, ' $&')
             .replace(/<\/(strong|b|em|i|code)>/g, '$& ')
         }

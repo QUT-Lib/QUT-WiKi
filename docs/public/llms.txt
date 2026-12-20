@@ -1,0 +1,86 @@
+# QUTWiKi — 青岛理工大学 Wiki
+
+> 青岛理工大学 Wiki（QUTWiKi）是由在校学生自发维护的开源校园知识库与生活指南，内容涵盖新生入学、校园生活、学习学业、校园系统、社团组织、竞赛战队、保研考研、考公就业与留学经验，内容采用 CC BY-NC-SA 4.0 协议共享。
+
+站点：https://wiki.quters.top/
+GitHub：https://github.com/QUT-Lib/QUT-WiKi
+站点地图：https://wiki.quters.top/sitemap.xml
+
+## 首页与导航
+
+- [首页](https://wiki.quters.top/)：QUTWiKi 青岛理工大学生活指南
+- [校园地图](https://wiki.quters.top/map)：青岛理工大学三校区地图与设施分布
+- [友情链接](https://wiki.quters.top/flink)：学校官网、教务系统与兄弟高校 Wiki 导航
+
+## 序言
+
+- [青理WiKi - 项目介绍](https://wiki.quters.top/start/preface/introduction)
+
+## 新生入学
+
+- [入学准备清单](https://wiki.quters.top/start/newstudent/admission-checklist)
+- [新生资料链接](https://wiki.quters.top/start/newstudent/admission-resources)
+- [防骗防诈](https://wiki.quters.top/start/newstudent/anti-fraud)
+- [学校建筑设施](https://wiki.quters.top/start/newstudent/campus-buildings)
+- [校园一卡通](https://wiki.quters.top/start/newstudent/campus-card)
+- [校园网](https://wiki.quters.top/start/newstudent/campus-network)
+- [军训及班助](https://wiki.quters.top/start/newstudent/military-assistant)
+- [辅导员办公室电话](https://wiki.quters.top/start/newstudent/teacher-office-phone)
+- [交通出行](https://wiki.quters.top/start/newstudent/transportation)
+
+## 校园生活
+
+### 学习学业
+
+- [教务系统](https://wiki.quters.top/start/campus-life/study/academic-system)
+- [转专业](https://wiki.quters.top/start/campus-life/study/change-major)
+- [综测](https://wiki.quters.top/start/campus-life/study/comprehensive-assessment)
+- [课程表——校历](https://wiki.quters.top/start/campus-life/study/schedule-calendar)
+- [图书馆预约](https://wiki.quters.top/start/campus-life/study/library-reservation)
+- [学历提升](https://wiki.quters.top/start/campus-life/study/further-education)
+- [关于毕业](https://wiki.quters.top/start/campus-life/study/about-graduation)
+- [青理资料库计划](https://wiki.quters.top/start/campus-life/study/learn-documents)
+
+### 校园系统
+
+- [教育邮箱申请](https://wiki.quters.top/start/campus-life/systems/edu-email)
+- [智慧学工系统](https://wiki.quters.top/start/campus-life/systems/smart-qut)
+- [常用软件](https://wiki.quters.top/start/campus-life/systems/software)
+- [缴费系统](https://wiki.quters.top/start/campus-life/systems/tuition-fee)
+- [水电费充值](https://wiki.quters.top/start/campus-life/systems/utility-bill)
+
+### 生活日常
+
+- [宿舍生活](https://wiki.quters.top/start/campus-life/daily-life/dormitory)
+- [美食推荐](https://wiki.quters.top/start/campus-life/daily-life/food)
+- [校园周边生活](https://wiki.quters.top/start/campus-life/daily-life/campus-surroundings)
+- [医疗保险](https://wiki.quters.top/start/campus-life/daily-life/health-insurance)
+- [故障报修](https://wiki.quters.top/start/campus-life/daily-life/repair-request)
+
+### 学生组织与社团
+
+- [学生社团](https://wiki.quters.top/start/campus-life/qut-organization/club)
+- [兴趣群](https://wiki.quters.top/start/campus-life/qut-organization/interest-group)
+- [实验室](https://wiki.quters.top/start/campus-life/qut-organization/lab)
+- [校研究生会](https://wiki.quters.top/start/campus-life/qut-organization/postgraduate-union)
+- [校级团学组织介绍](https://wiki.quters.top/start/campus-life/qut-organization/school-student&league-organizations)
+
+### 竞赛与战队
+
+- [青岛理工大学青云方程式赛车队](https://wiki.quters.top/start/campus-life/competition/qut-racing)
+- [沧溟机器人战队](https://wiki.quters.top/start/campus-life/competition/qut-robot)
+
+## 飞跃手册
+
+- [关于飞跃手册](https://wiki.quters.top/start/feiyue/feiyue-introduce)
+- [考研这条路，我想和你聊聊](https://wiki.quters.top/start/feiyue/pee/1)
+- [智能体RAG工程简述](https://wiki.quters.top/start/feiyue/cs-ai/rag-1)
+
+## 关于站点
+
+- [站点功能说明](https://wiki.quters.top/start/about/features)
+- [参与编写](https://wiki.quters.top/start/about/contribute)
+- [贡献者](https://wiki.quters.top/start/about/contributors)
+- [加入我们](https://wiki.quters.top/start/about/join-us)
+- [更新日志](https://wiki.quters.top/start/about/changelog)
+- [开发和编写计划](https://wiki.quters.top/start/about/todo)

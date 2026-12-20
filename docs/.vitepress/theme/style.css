@@ -92,22 +92,37 @@ body::before {
   color: #cc0000;
 }
 
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 6px 0 16px;
+  line-height: 1.4;
+}
+
 .word-count {
   color: #999;
   font-size: 14px;
   font-weight: 400;
-  margin-left: 12px;
 }
 
 .page-views {
   color: #999;
   font-size: 14px;
   font-weight: 400;
-  margin-left: 12px;
 }
 
-h1 .word-count + .page-views::before {
+.page-meta .word-count + .page-views::before {
   content: '· ';
+}
+
+.site-stats-num {
+  color: rgb(1, 93, 149);
+}
+
+.footer-link {
+  color: inherit;
 }
 
 .page-views-num strong {
