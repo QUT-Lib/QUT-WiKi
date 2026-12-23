@@ -224,8 +224,8 @@ function renderCard(header: string[], row: any[], titleIdx: number, descIdx: num
 
   return `<div class="xlsx-card">
   <div class="xlsx-card-face">
-    ${avatarUrl ? `<img class="xlsx-card-blur-bg" src="${esc(avatarUrl)}" alt="">` : ''}
-    ${avatarUrl ? `<div class="xlsx-card-banner"><img class="xlsx-card-avatar-el" src="${esc(avatarUrl)}" alt=""></div>` : ''}
+    ${avatarUrl ? `<img class="xlsx-card-blur-bg" src="${esc(avatarUrl)}" alt="${esc(title || '卡片')}背景图">` : ''}
+    ${avatarUrl ? `<div class="xlsx-card-banner"><img class="xlsx-card-avatar-el" src="${esc(avatarUrl)}" alt="${esc(title || '卡片')}头像"></div>` : ''}
     ${!avatarUrl && title ? `<div class="xlsx-card-avatar">${esc(avatarChar)}</div>` : ''}
     <div class="xlsx-card-name">${esc(title)}</div>
     ${desc ? `<div class="xlsx-card-desc">${esc(desc)}</div>\n` : ''}

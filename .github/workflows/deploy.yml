@@ -108,3 +108,7 @@ jobs:
             docs/.vitepress/dist/ \
             "$SSH_USER@$SSH_HOST:/"
           echo "::notice::站点部署完成（目标由服务器端 rrsync 限定目录）"
+
+      - name: 通知 IndexNow
+        continue-on-error: true
+        run: node docs/scripts/indexnow.mjs

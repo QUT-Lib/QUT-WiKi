@@ -44,7 +44,7 @@ function isExternal(value?: string) {
       :target="isExternal(item.link) ? '_blank' : undefined"
       :rel="isExternal(item.link) ? 'noopener noreferrer' : undefined"
     >
-      <img v-if="item.icon?.startsWith('http')" class="icon" :src="item.icon" alt="">
+      <img v-if="item.icon?.startsWith('http')" class="icon" :src="item.icon" :alt="item.text ? item.text + '图标' : '应用图标'">
       <span v-if="item.text || item.desc" class="body">
         <span class="text-ellipsis content" :style="{ '--lines': textLines }">{{ item.text }}</span>
         <span
