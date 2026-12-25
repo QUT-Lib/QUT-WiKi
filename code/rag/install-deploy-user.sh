@@ -11,7 +11,7 @@
 #   2. 安装 authorized_keys：restrict,command="/usr/local/libexec/qutwiki-rag-ssh-gateway"
 #      禁止 PTY、端口转发、agent/X11 转发，只能执行固定网关。
 #   3. 收紧 /opt/qutwiki-rag：root 拥有的真实文件/目录去掉 group/world 写权限，
-#      symlink 不跟随；.env / .env.* / llm.json 设为 0600；index 目录 0755、
+#      symlink 不跟随；.env / .env.* / server.env / llm.json / nginx-wiki-rag.conf 设为 0600；index 目录 0755、
 #      三个索引文件 0644（部署账号只读）。
 #   4. 安装 root-owned 网关和部署 helper：
 #        /usr/local/libexec/qutwiki-rag-ssh-gateway
@@ -346,10 +346,10 @@ tighten_app() {
     fi
 
     bad=$(find "$real" -type l \
-        \( -name '.env' -o -name '.env.*' -o -name 'llm.json' \) -print -quit)
+        \( -name '.env' -o -name '.env.*' -o -name 'server.env' -o -name 'llm.json' -o -name 'nginx-wiki-rag.conf' \) -print -quit)
     [ -z "$bad" ] || die "secret file must not be a symlink: $bad"
     find "$real" -type f \
-        \( -name '.env' -o -name '.env.*' -o -name 'llm.json' \) \
+        \( -name '.env' -o -name '.env.*' -o -name 'server.env' -o -name 'llm.json' -o -name 'nginx-wiki-rag.conf' \) \
         -exec chmod 0600 {} +
 }
 
@@ -379,10 +379,10 @@ check_app() {
 
     # 机密文件必须是真实普通文件且 0600
     bad=$(find "$real" -type l \
-        \( -name '.env' -o -name '.env.*' -o -name 'llm.json' \) -print -quit)
+        \( -name '.env' -o -name '.env.*' -o -name 'server.env' -o -name 'llm.json' -o -name 'nginx-wiki-rag.conf' \) -print -quit)
     [ -z "$bad" ] || die "secret file must not be a symlink: $bad"
     bad=$(find "$real" -type f \
-        \( -name '.env' -o -name '.env.*' -o -name 'llm.json' \) \
+        \( -name '.env' -o -name '.env.*' -o -name 'server.env' -o -name 'llm.json' -o -name 'nginx-wiki-rag.conf' \) \
         ! -perm 0600 -print -quit)
     [ -z "$bad" ] || die "$bad must be mode 0600"
     if command -v runuser >/dev/null 2>&1; then
@@ -394,7 +394,7 @@ check_app() {
                 die "$USER_NAME can write $p"
             fi
         done
-        for f in "$real/.env" "$real/llm.json"; do
+        for f in "$real/.env" "$real/llm.json" "$real/deploy/server.env" "$real/deploy/nginx-wiki-rag.conf"; do
             [ -e "$f" ] || continue
             if runuser -u "$USER_NAME" -- test -r "$f"; then
                 die "$USER_NAME can read secret $f"
