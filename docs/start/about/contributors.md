@@ -273,6 +273,7 @@ const contributors = ref(contributorMeta.map((item) => {
 ## 特别鸣谢
 
 - 感谢青岛理工大学杨鑫老师为校园地图移动端详情卡片的固定定位与浏览器底部栏适配提供解决思路。
+- 感谢[拾染](https://blog.srlove.cn/)为本站找出不少安全问题
 
 ## 捐助者名录
 
@@ -283,6 +284,7 @@ const contributors = ref(contributorMeta.map((item) => {
 | Jade  | 2026-11-29 | 0.01      |
 | 白日梦想家 | 2026-11-29 | 6.66      |
 | 将寄    | 2026-11-29 | 2.46      |
+| 萌萌的云水 | 2026-12-25 | 9.99 |
 
 <Gallery>
 
