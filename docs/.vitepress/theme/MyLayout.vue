@@ -7,6 +7,7 @@ import GitHistory from './components/GitHistory.vue'
 import TwikooComments from './components/TwikooComments.vue'
 import SiteStats from './components/SiteStats.vue'
 import PageViews from './components/PageViews.vue'
+import PageExport from './components/PageExport.vue'
 import RagSearch from './components/RagSearch.vue'
 import PosterCards from './components/PosterCards.vue'
 import { POSTERS } from './components/poster-data.js'
@@ -412,6 +413,7 @@ onUnmounted(() => {
       </template>
       <template #doc-footer-before>
         <Contributors />
+        <PageExport />
       </template>
       <template #doc-after>
         <TwikooComments v-if="commentsEnabled" :key="route.path" :env-id="twikooEnvId" />

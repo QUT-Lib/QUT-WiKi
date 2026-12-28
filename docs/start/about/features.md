@@ -495,6 +495,7 @@ contributors:
 | `wordCount` | boolean | `true` | `false` 关闭字数统计与阅读时间 |
 | `comments` | boolean | `true` | `false` 关闭当前文档的 Twikoo 评论区 |
 | `contributors` | array/string | 自动读取 Git 提交者 | 额外添加本文贡献者，支持姓名、GitHub 用户名和头像 |
+| `pageExport` | boolean | `true` | `false` 关闭当前文档页尾的导出区（PNG / PDF / 二维码卡片） |
 
 ---
 
@@ -766,3 +767,70 @@ https://pic1.imgdb.cn/i/0349E4NqLje1oLHNowvJ4R.png
 ### 限额与防护
 
 问答接口由反代令牌与防火墙限制访问；每个 IP 每分钟最多 12 次问答，全局最多 4 个并发。单次提问不超过 200 字，请求体不超过 64 KiB。
+
+---
+
+## 十五、页尾导出（PNG / PDF / 二维码卡片）
+
+每个文档页页尾（贡献者信息下方、上一篇/下一篇导航上方）提供「导出本页」区域，把**本页正文**导出为长图、PDF，或生成带标题与描述的二维码分享卡片。首页与 `layout: page` 的页面不显示。
+
+### 三个按钮
+
+| 按钮 | 产物 | 说明 |
+|------|------|------|
+| 导出 PNG | `QUTWiKi-<标题>-<日期>.png` | 整页正文长图，860px 宽、2 倍像素比 |
+| 导出 PDF | `QUTWiKi-<标题>-<日期>.pdf` | A4 纵向分页，页脚带站名、原文链接与页码 |
+| 二维码 | 弹窗预览 | 卡片含标题、描述与网址二维码，可下载卡片、仅二维码或复制链接 |
+
+### 导出内容
+
+- 品牌条 + 正文全文 + 页脚（网址二维码 + 原文链接 + 导出时间）。
+- 固定浅色排版，不受当前页面深色模式影响。
+- 导出前会清洗正文：去掉标题锚点、代码复制按钮、浏览量占位与脚本；`<details>` 默认展开；`iframe`、`canvas` 等无法栅格化的内容替换为说明块；链接转为绝对地址。
+- 不是整页截图：只导出正文区域，不含导航栏、侧边栏、目录、评论与页面历史。
+
+### PDF 分页规则
+
+- 每页 3 倍像素比（约 2580×3651 px）并无损嵌入，保证文字与图片清晰。
+- **按块分页**：只在段落、图片、表格、代码块之间断页，图片与图组不会被切成两半。
+- 单个块高于一页时：图片类（含图组条目）自动等比缩到一页内。
+- 当前页剩余空间 ≥ 35% 时，图片类块会缩放填充当页，减少整页留白。
+- 超长表格等非图片块退化为按高度切片。
+- 标题不会单独留在页尾，自动挪到下一页开头。
+
+### 二维码卡片
+
+- 卡片内容：品牌行 + 页面标题 + 页面描述（最多 6 行）+ 网址二维码 + 原文链接 + 导出时间。
+- 描述取页面 `description`（缺失时回退到 `<meta name="description">`），并自动去掉「标题：」前缀与「— 青岛理工大学 Wiki（QUTWiKi）」后缀。
+- 卡片 720px 宽、3 倍像素比，文件名为 `QUTWiKi-<标题>-<日期>.card.png`。
+
+### 配置
+
+| 配置 | 说明 |
+|------|------|
+| frontmatter `pageExport: false` | 单页关闭导出区 |
+| `VITE_EXPORT_IMAGE_PROXIES` | 图片代理模板，多个用逗号分隔，`{url}` 为占位符；默认 `https://images.weserv.nl/?url={url}` |
+
+```dotenv
+# .env.local：自建带 CORS 头的图片代理，让图床图片全部内嵌进导出件
+VITE_EXPORT_IMAGE_PROXIES="/api/image-proxy?url={url}"
+```
+
+### 图片跨域限制
+
+导出件需要把图片内联为 data URL，因此图片必须允许跨域读取。`pic1.imgdb.cn` 及其跳转目标（`wkphoto.cdn.bcebos.com`、`files.superbed.cn`）不返回 `Access-Control-Allow-Origin`，这些图片在导出件中会显示为「图片未内嵌：说明 + 原图地址」占位块；配置自建图片代理后即可全量内嵌。
+
+### 实现与依赖
+
+纯浏览器端实现，无后端、无截图服务。依赖在点击按钮时才动态加载，不进入首屏主包，也不参与服务端渲染：
+
+| 依赖 | 作用 |
+|------|------|
+| `html-to-image` | 把克隆出的正文 DOM 渲染为 SVG foreignObject 再栅格化为 canvas |
+| `jspdf` | A4 分页与页脚文字 |
+| `qrcode` | 生成当前页 URL 的二维码 |
+
+相关文件：
+
+- `docs/.vitepress/theme/components/PageExport.vue`——导出区组件（按钮、弹窗、渲染与分页逻辑）
+- `docs/.vitepress/theme/MyLayout.vue`——在 `doc-footer-before` 插槽挂载导出区

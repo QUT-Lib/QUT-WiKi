@@ -24,9 +24,12 @@
     "vue": "^3.5.44"
   },
   "dependencies": {
+    "html-to-image": "^2.3.56",
+    "jspdf": "^4.2.1",
     "katex": "^0.19.1",
     "markdown-it-task-lists": "^2.1.1",
     "playwright": "^1.62.1",
+    "qrcode": "^1.5.4",
     "twikoo": "^2.0.9",
     "xlsx": "file:vendor/xlsx-0.20.3.tgz"
   }
